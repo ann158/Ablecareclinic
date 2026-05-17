@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Able Care Clinic offers quality, affordable health services in Kisii. Visit us for consultations, lab tests, vaccinations, and more." />
+  <title>Able Care Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #1a5c3a;
+      --green-mid: #2d7a52;
+      --green-light: #4caf7a;
+      --cream: #f8f4ee;
+      --warm-white: #fdfaf6;
+      --text: #1c1c1c;
+      --text-muted: #6b6b6b;
+      --border: rgba(26,92,58,0.15);
+      --gold: #c8a84b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5vw;
+      background: rgba(253,250,246,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(26,92,58,0.09); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--green); letter-spacing: .02em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--text-muted);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green); color: #fff;
+      border: none; padding: .55rem 1.4rem;
+      border-radius: 2rem; font-size: .82rem;
+      font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s, transform .15s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--green); border-radius: 2px; transition: .3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5vw 5rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(76,175,122,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(26,92,58,.08); color: var(--green);
+      padding: .35rem .9rem; border-radius: 2rem;
+      font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green-light); }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 300; line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { color: var(--green); font-style: italic; }
+
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.75;
+      color: var(--text-muted); max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green); color: #fff;
+      padding: .85rem 2rem; border-radius: 2rem;
+      font-size: .9rem; font-weight: 500; text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(26,92,58,.25);
+    }
+    .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,92,58,.3); }
+
+    .btn-whatsapp {
+      display: flex; align-items: center; gap: .55rem;
+      background: #25D366; color: #fff;
+      padding: .85rem 1.6rem; border-radius: 2rem;
+      font-size: .9rem; font-weight: 500; text-decoration: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-whatsapp:hover { opacity: .9; transform: translateY(-2px); }
+    .btn-whatsapp svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 600; color: var(--green);
+    }
+    .stat-label { font-size: .78rem; color: var(--text-muted); margin-top: .15rem; letter-spacing: .03em; }
+
+    .hero-visual {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-card-main {
+      background: var(--green);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      color: #fff;
+      width: 100%; max-width: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card-main::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+    }
+    .hero-card-main::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -20px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+    .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 400; margin-bottom: .75rem;
+    }
+    .card-body { font-size: .9rem; line-height: 1.65; opacity: .85; }
+
+    .hero-badge {
+      position: absolute; bottom: -16px; right: -16px;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      padding: .9rem 1.2rem;
+      display: flex; align-items: center; gap: .7rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+    .badge-icon { font-size: 1.4rem; }
+    .badge-text { font-size: .8rem; }
+    .badge-text strong { display: block; color: var(--green); font-size: .9rem; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 5vw; }
+    .section-label {
+      font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--green-light); font-weight: 500; margin-bottom: .7rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300; line-height: 1.2;
+      color: var(--text); margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1rem; line-height: 1.75;
+      color: var(--text-muted); max-width: 560px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--cream); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .service-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      padding: 2rem;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(26,92,58,.12);
+      border-color: var(--green-light);
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: rgba(26,92,58,.08);
+      border-radius: .8rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--text); margin-bottom: .5rem;
+    }
+    .service-desc { font-size: .88rem; line-height: 1.65; color: var(--text-muted); }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%; border-radius: 1.5rem;
+      object-fit: cover; height: 500px;
+      display: block;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+    }
+    .about-img-placeholder {
+      width: 100%; height: 500px;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7); font-size: 4rem;
+      gap: 1rem;
+    }
+    .about-img-placeholder p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: rgba(255,255,255,.9);
+    }
+    .about-float-card {
+      position: absolute; bottom: 2rem; left: -2rem;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.2rem 1.5rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,.1);
+    }
+    .about-float-card .stat-num { font-size: 1.8rem; }
+
+    .about-content .section-desc { margin-bottom: 1.5rem; }
+    .about-values { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .value-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--cream);
+      border-radius: .8rem; border-left: 3px solid var(--green-light);
+    }
+    .value-icon { font-size: 1.2rem; margin-top: .1rem; }
+    .value-text strong { display: block; font-size: .92rem; margin-bottom: .2rem; color: var(--green); }
+    .value-text span { font-size: .85rem; color: var(--text-muted); line-height: 1.55; }
+
+    /* ── CEO ── */
+    #ceo { background: var(--cream); }
+    .ceo-inner {
+      display: grid; grid-template-columns: 340px 1fr;
+      gap: 4rem; align-items: start; margin-top: 3.5rem;
+    }
+    .ceo-photo {
+      width: 100%; border-radius: 1.5rem;
+      aspect-ratio: 3/4; object-fit: cover;
+      display: block;
+    }
+    .ceo-photo-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      border-radius: 1.5rem;
+      background: linear-gradient(160deg, var(--green) 0%, var(--green-mid) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .ceo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 400; color: var(--text);
+      margin-bottom: .3rem;
+    }
+    .ceo-title {
+      font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--green); font-weight: 500;
+      margin-bottom: 1.8rem; display: flex; align-items: center; gap: .7rem;
+    }
+    .ceo-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .ceo-bio { font-size: .97rem; line-height: 1.85; color: var(--text-muted); }
+
+    /* ── HOURS & PRICING ── */
+    #hours { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .hours-table td {
+      padding: .85rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .92rem;
+    }
+    .hours-table td:first-child { color: var(--text-muted); }
+    .hours-table td:last-child { text-align: right; font-weight: 500; color: var(--text); }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .badge-24 {
+      display: inline-block;
+      background: rgba(26,92,58,.1); color: var(--green);
+      padding: .15rem .6rem; border-radius: 1rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+    }
+
+    .pricing-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      overflow: hidden; margin-top: 2rem;
+    }
+    .pricing-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .9rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+      transition: background .15s;
+    }
+    .pricing-row:last-child { border-bottom: none; }
+    .pricing-row:hover { background: var(--cream); }
+    .pricing-row .service-nm { color: var(--text-muted); }
+    .pricing-row .price { font-weight: 600; color: var(--green); font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; }
+
+    /* ── PAYMENT ── */
+    #payment { background: var(--green); color: #fff; text-align: center; padding: 5rem 5vw; }
+    #payment .section-label { color: rgba(255,255,255,.6); }
+    #payment .section-title { color: #fff; margin: 0 auto 1rem; }
+    #payment .section-desc { color: rgba(255,255,255,.75); margin: 0 auto 3rem; }
+    .payment-methods {
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    }
+    .method-chip {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff; padding: .7rem 1.4rem;
+      border-radius: 2rem; font-size: .88rem; font-weight: 400;
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .method-chip span { font-size: 1.1rem; }
+
+    /* ── CONTACT ── */
+    #contact { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+    .contact-info { margin-top: 2rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.2rem 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-of-type { border-bottom: none; }
+    .contact-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(26,92,58,.08);
+      border-radius: .7rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .contact-label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .25rem; }
+    .contact-value { font-size: .95rem; color: var(--text); font-weight: 500; }
+    .contact-value a { color: var(--green); text-decoration: none; }
+    .contact-value a:hover { text-decoration: underline; }
+
+    .contact-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .btn-outline {
+      border: 1.5px solid var(--green); color: var(--green);
+      padding: .8rem 1.6rem; border-radius: 2rem;
+      font-size: .88rem; font-weight: 500; text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline:hover { background: var(--green); color: #fff; }
+
+    .map-wrap {
+      border-radius: 1.2rem; overflow: hidden;
+      border: 1px solid var(--border);
+      height: 380px; margin-top: 2rem;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+    .form-group input,
+    .form-group textarea {
+      border: 1.5px solid var(--border);
+      background: var(--warm-white);
+      border-radius: .7rem;
+      padding: .8rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem; color: var(--text);
+      resize: vertical;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(26,92,58,.1);
+    }
+    .btn-send {
+      background: var(--green); color: #fff;
+      border: none; padding: .85rem 2rem;
+      border-radius: 2rem; font-size: .9rem; font-weight: 500;
+      cursor: pointer; align-self: flex-start;
+      transition: background .2s, transform .15s;
+    }
+    .btn-send:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,.6);
+      padding: 3rem 5vw;
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 2rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; color: #fff; font-weight: 400;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: .8rem; margin-top: .3rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,.5); font-size: .82rem; text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+
+    .footer-credit {
+      grid-column: 1 / -1;
+      font-size: .75rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      margin-top: .5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-credit a { color: var(--gold); text-decoration: none; }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 99;
+      width: 52px; height: 52px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,.5); }
+    .wa-float svg { width: 26px; height: 26px; fill: #fff; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      #hero, #about, #contact { grid-template-columns: 1fr; }
+      #hours { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .ceo-inner { grid-template-columns: 1fr; }
+      .ceo-photo-placeholder { aspect-ratio: 4/3; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu {
+        display: none; flex-direction: column;
+        gap: 0; position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: var(--warm-white);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 5vw;
+        box-shadow: 0 8px 30px rgba(0,0,0,.1);
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        padding: .85rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: .95rem; color: var(--text);
+        text-decoration: none; font-weight: 500;
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      footer { grid-template-columns: 1fr; }
+      .footer-links { flex-wrap: wrap; gap: 1rem; }
+      .footer-credit { flex-direction: column; gap: .5rem; text-align: center; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: .1s; }
+    .fade-up:nth-child(3) { transition-delay: .2s; }
+    .fade-up:nth-child(4) { transition-delay: .3s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">Able<span>Care</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#ceo">Our Doctor</a></li>
+    <li><a href="#hours">Hours & Fees</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/254712533575" class="nav-cta" target="_blank">Book Appointment</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#ceo" onclick="closeMobile()">Our Doctor</a>
+  <a href="#hours" onclick="closeMobile()">Hours & Fees</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/254712533575" target="_blank">Book on WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Kisii, Kenya · Est. Healthcare</div>
+    <h1 class="hero-title">Your Health,<br><em>Our Purpose.</em></h1>
+    <p class="hero-desc">Quality, compassionate medical care for you and your family  from general consultations to maternity care, all under one roof in Kisii.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="https://wa.me/254712533575" class="btn-whatsapp" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Core Services</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Emergency Care</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">KES 1.5k</div>
+        <div class="stat-label">From Consultation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-main">
+      <div class="card-icon">🏥</div>
+      <div class="card-title">Able Care Clinic</div>
+      <div class="card-body">Mwembe, Kisumu Ndogo,<br>Kisii University — Kisii, Kenya<br><br>📞 +254 712 533 575</div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-icon">✅</div>
+      <div class="badge-text">
+        <strong>Trusted Care</strong>
+        Affordable & Accessible
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">Comprehensive Health Services</h2>
+  <p class="section-desc">From routine check-ups to specialized care  everything your family needs in one welcoming clinic.</p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon">🩺</div>
+      <div class="service-name">General Consultations</div>
+      <div class="service-desc">Expert evaluation and treatment for everyday illnesses and health concerns by our experienced clinical team.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🛡️</div>
+      <div class="service-name">Preventive Care</div>
+      <div class="service-desc">Routine health screenings, wellness checks, and health education to keep you ahead of illness.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🔬</div>
+      <div class="service-name">Laboratory Tests</div>
+      <div class="service-desc">Accurate on-site diagnostic testing for blood work, urinalysis, and a wide range of clinical tests.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">💊</div>
+      <div class="service-name">Pharmacy</div>
+      <div class="service-desc">Fully stocked in-house pharmacy dispensing quality, affordable medications prescribed on-site.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">💉</div>
+      <div class="service-name">Immunizations</div>
+      <div class="service-desc">Full vaccination and immunization services for children and adults, following national health schedules.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🤱</div>
+      <div class="service-name">Maternity & Antenatal</div>
+      <div class="service-desc">Compassionate care throughout your pregnancy journey  from first visit to delivery and beyond.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">👶</div>
+      <div class="service-name">Child Health</div>
+      <div class="service-desc">Dedicated child health services including growth monitoring, vaccinations, and paediatric consultations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image-wrap">
+    <div class="about-img-placeholder">
+      <span>🏥</span>
+      <p>Able Care Clinic</p>
+    </div>
+    <div class="about-float-card">
+      <div class="stat-num">Clean &</div>
+      <div class="stat-label">Welcoming Environment</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Healthcare with Heart</h2>
+    <p class="section-desc">At Able Care, we provide reliable and affordable medical services. Our mission is to promote wellness and quality care in a clean, welcoming environment for every patient who walks through our doors.</p>
+    <div class="about-values">
+      <div class="value-item">
+        <div class="value-icon">🎯</div>
+        <div class="value-text">
+          <strong>Our Mission</strong>
+          <span>To promote wellness and deliver quality care in an accessible, affordable, and compassionate setting.</span>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🌿</div>
+        <div class="value-text">
+          <strong>Preventive Focus</strong>
+          <span>We believe in catching health issues early and educating our community for long-term wellbeing.</span>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🤝</div>
+        <div class="value-text">
+          <strong>Community Driven</strong>
+          <span>Deeply rooted in Kisii, we run health outreach programs and community initiatives year-round.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CEO -->
+<section id="ceo">
+  <p class="section-label">Leadership</p>
+  <h2 class="section-title">Meet Our Doctor</h2>
+  <div class="ceo-inner">
+    <div>
+      <img src="https://able-care.vercel.app/images/ceo.jpeg" alt="Dr. Alfred Ayieko" class="ceo-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <div class="ceo-photo-placeholder" style="display:none;">👨‍⚕️</div>
+    </div>
+    <div>
+      <h3 class="ceo-name">Dr. Alfred Ayieko</h3>
+      <div class="ceo-title">Medical Director & CEO</div>
+      <p class="ceo-bio">Dr. Alfred Ayieko is a highly qualified and experienced medical professional with a deep passion for healthcare. A graduate of the University of Nairobi, he has dedicated his career to improving the health and well-being of patients across the region.</p>
+      <br>
+      <p class="ceo-bio">Leading the team at Able Care, Dr. Ayieko believes strongly in preventive care and community health outreach. He is committed to creating a welcoming, supportive environment for every patient  providing personalized, attentive care as a cornerstone of his practice.</p>
+      <br>
+      <p class="ceo-bio">Under his leadership, Able Care has grown into a trusted healthcare name in Kisii, recognized for its quality, compassion, and community impact. Dr. Ayieko remains actively involved in local health initiatives and is always available for personal consultations with his patients.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & PRICING -->
+<section id="hours">
+  <div>
+    <p class="section-label">Opening Times</p>
+    <h2 class="section-title">Clinic Hours</h2>
+    <table class="hours-table">
+      <tbody>
+        <tr><td>Monday – Friday</td><td>8:00 AM – 5:00 PM</td></tr>
+        <tr><td>Saturday</td><td>9:00 AM – 1:00 PM</td></tr>
+        <tr><td>Sunday & Public Holidays</td><td>Closed</td></tr>
+        <tr><td>Emergency Services</td><td><span class="badge-24">24 / 7</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <p class="section-label">Standard Charges</p>
+    
+    <div class="pricing-card">
+      <div class="pricing-row"><span class="service-nm">General Consultation</span><span class="price">KES 1,500</span></div>
+      <div class="pricing-row"><span class="service-nm">Laboratory Tests</span><span class="price">From KES 500</span></div>
+      <div class="pricing-row"><span class="service-nm">Vaccination</span><span class="price">From KES 1,000</span></div>
+      <div class="pricing-row"><span class="service-nm">Immunizations</span><span class="price">From KES 1,500</span></div>
+      <div class="pricing-row"><span class="service-nm">Maternity & Antenatal Care</span><span class="price">KES 5,000</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <p class="section-label">Payments</p>
+  <h2 class="section-title">Flexible Payment Options</h2>
+  <p class="section-desc">We make it easy to pay however is most convenient for you.</p>
+  <div class="payment-methods">
+    <div class="method-chip"><span>📱</span> M-Pesa</div>
+    <div class="method-chip"><span>📱</span> Airtel Money</div>
+    <div class="method-chip"><span>🏦</span> Bank Transfer</div>
+    <div class="method-chip"><span>💵</span> Cash</div>
+    <div class="method-chip"><span>💳</span> Visa / MasterCard</div>
+    
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Mwembe, Kisumu Ndogo, Kisii University — Kisii</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value"><a href="tel:+254712533575">+254 712 533 575</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value"><a href="https://wa.me/254712533575" target="_blank">Chat with us now</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-actions">
+      <a href="tel:+254712533575" class="btn-primary">📞 Call Now</a>
+      <a href="https://wa.me/254712533575" class="btn-outline" target="_blank">WhatsApp</a>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.194750357762!2d34.7645889!3d-0.6835003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182b3eb29bbad45f%3A0x7e1c2224df8c02a0!2sMwembe%2C%20Kisii!5e0!3m2!1sen!2ske!4v1618982348041" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+  <div>
+    <p class="section-label">Send a Message</p>
+    <h2 class="section-title">We'd Love to Hear From You</h2>
+    <form class="contact-form" onsubmit="handleFormSubmit(event)">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="How can we help you?" required></textarea>
+      </div>
+      <button type="submit" class="btn-send">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Able<span>Care</span></div>
+    <div class="footer-copy">© 2026 Able Care Clinic. All rights reserved.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#hours">Hours</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-credit">
+    <span>Mwembe, Kisumu Ndogo, Kisii University — +254 712 533 575</span>
+    
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/254712533575" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+  function closeMobile() {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-send');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#2d7a52';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
