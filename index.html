@@ -248,6 +248,7 @@
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 5rem; align-items: center;
     }
+    #about .about-content { min-width: 0; }
     .about-image-wrap {
       position: relative;
     }
@@ -486,11 +487,28 @@
 
     /* ── MOBILE ── */
     @media (max-width: 900px) {
-      #hero, #about, #contact { grid-template-columns: 1fr; }
-      #hours { grid-template-columns: 1fr; }
+      /* Sections that use grid go single column */
+      #hero, #about, #contact, #hours { grid-template-columns: 1fr !important; }
+
+      /* Hero */
+      #hero { padding: 7rem 5vw 4rem; gap: 2rem; }
       .hero-visual { display: none; }
-      .ceo-inner { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+
+      /* About */
+      .about-float-card { left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: -1rem; }
+      .about-img-placeholder { height: 280px; }
+      .about-image-wrap { margin-bottom: 2rem; }
+
+      /* CEO */
+      .ceo-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .ceo-photo { aspect-ratio: 4/3; }
       .ceo-photo-placeholder { aspect-ratio: 4/3; }
+
+      /* Hours */
+      #hours { gap: 3rem; }
+
+      /* Nav */
       .nav-links, .nav-cta { display: none; }
       .hamburger { display: flex; }
       .mobile-menu {
@@ -501,6 +519,7 @@
         border-bottom: 1px solid var(--border);
         padding: 1.5rem 5vw;
         box-shadow: 0 8px 30px rgba(0,0,0,.1);
+        z-index: 99;
       }
       .mobile-menu.open { display: flex; }
       .mobile-menu a {
@@ -510,9 +529,20 @@
         text-decoration: none; font-weight: 500;
       }
       .mobile-menu a:last-child { border-bottom: none; }
+
+      /* Contact */
+      .map-wrap { height: 260px; }
+
+      /* Services */
+      .services-grid { grid-template-columns: 1fr; }
+
+      /* Footer */
       footer { grid-template-columns: 1fr; }
       .footer-links { flex-wrap: wrap; gap: 1rem; }
       .footer-credit { flex-direction: column; gap: .5rem; text-align: center; }
+
+      /* General spacing */
+      section { padding: 4rem 5vw; }
     }
 
     /* ── ANIMATIONS ── */
@@ -558,7 +588,7 @@
   <div class="hero-content">
     <div class="hero-tag">Kisii, Kenya · Est. Healthcare</div>
     <h1 class="hero-title">Your Health,<br><em>Our Purpose.</em></h1>
-    <p class="hero-desc">Quality, compassionate medical care for you and your family  from general consultations to maternity care, all under one roof in Kisii.</p>
+    <p class="hero-desc">Quality, compassionate medical care for you and your family — from general consultations to maternity care, all under one roof in Kisii.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">Get in Touch</a>
       <a href="https://wa.me/254712533575" class="btn-whatsapp" target="_blank">
@@ -602,7 +632,7 @@
 <section id="services">
   <p class="section-label">What We Offer</p>
   <h2 class="section-title">Comprehensive Health Services</h2>
-  <p class="section-desc">From routine check-ups to specialized care  everything your family needs in one welcoming clinic.</p>
+  <p class="section-desc">From routine check-ups to specialized care — everything your family needs in one welcoming clinic.</p>
   <div class="services-grid">
     <div class="service-card fade-up">
       <div class="service-icon">🩺</div>
@@ -632,7 +662,7 @@
     <div class="service-card fade-up">
       <div class="service-icon">🤱</div>
       <div class="service-name">Maternity & Antenatal</div>
-      <div class="service-desc">Compassionate care throughout your pregnancy journey  from first visit to delivery and beyond.</div>
+      <div class="service-desc">Compassionate care throughout your pregnancy journey — from first visit to delivery and beyond.</div>
     </div>
     <div class="service-card fade-up">
       <div class="service-icon">👶</div>
@@ -698,7 +728,7 @@
       <div class="ceo-title">Medical Director & CEO</div>
       <p class="ceo-bio">Dr. Alfred Ayieko is a highly qualified and experienced medical professional with a deep passion for healthcare. A graduate of the University of Nairobi, he has dedicated his career to improving the health and well-being of patients across the region.</p>
       <br>
-      <p class="ceo-bio">Leading the team at Able Care, Dr. Ayieko believes strongly in preventive care and community health outreach. He is committed to creating a welcoming, supportive environment for every patient  providing personalized, attentive care as a cornerstone of his practice.</p>
+      <p class="ceo-bio">Leading the team at Able Care, Dr. Ayieko believes strongly in preventive care and community health outreach. He is committed to creating a welcoming, supportive environment for every patient — providing personalized, attentive care as a cornerstone of his practice.</p>
       <br>
       <p class="ceo-bio">Under his leadership, Able Care has grown into a trusted healthcare name in Kisii, recognized for its quality, compassion, and community impact. Dr. Ayieko remains actively involved in local health initiatives and is always available for personal consultations with his patients.</p>
     </div>
@@ -721,7 +751,7 @@
   </div>
   <div>
     <p class="section-label">Standard Charges</p>
-    
+    <h2 class="section-title">Transparent Pricing</h2>
     <div class="pricing-card">
       <div class="pricing-row"><span class="service-nm">General Consultation</span><span class="price">KES 1,500</span></div>
       <div class="pricing-row"><span class="service-nm">Laboratory Tests</span><span class="price">From KES 500</span></div>
@@ -743,7 +773,7 @@
     <div class="method-chip"><span>🏦</span> Bank Transfer</div>
     <div class="method-chip"><span>💵</span> Cash</div>
     <div class="method-chip"><span>💳</span> Visa / MasterCard</div>
-    
+    <div class="method-chip"><span>💳</span> American Express</div>
   </div>
 </section>
 
@@ -808,7 +838,7 @@
 <footer>
   <div>
     <div class="footer-logo">Able<span>Care</span></div>
-    <div class="footer-copy">© 2026 Able Care Clinic. All rights reserved.</div>
+    <div class="footer-copy">© 2025 Able Care Clinic. All rights reserved.</div>
   </div>
   <div class="footer-links">
     <a href="#services">Services</a>
@@ -818,7 +848,7 @@
   </div>
   <div class="footer-credit">
     <span>Mwembe, Kisumu Ndogo, Kisii University — +254 712 533 575</span>
-    
+    <span>Website designed by <a href="mailto:annekwamboka57@gmail.com">Ann</a></span>
   </div>
 </footer>
 
